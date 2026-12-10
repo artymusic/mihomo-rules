@@ -1,0 +1,39 @@
+name: Build Aqara MRS
+
+on:
+  push:
+    paths:
+      - 'aqara.yaml'      # Запуск при изменении исходника
+  workflow_dispatch:      # Кнопка ручного запуска
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write     # Разрешение на пуш файла обратно в репо
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Mihomo
+        run: |
+          # Скачиваем актуальную версию ядра Mihomo (Linux amd64)
+          VERSION=$(curl -sL https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/version.txt)
+          curl -sL "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-linux-amd64-${VERSION}.gz" | gunzip -c > /usr/local/bin/mihomo
+          chmod +x /usr/local/bin/mihomo
+          mihomo -v
+
+      - name: Convert YAML to MRS
+        run: |
+          # Конвертируем доменные правила
+          mihomo convert-ruleset domain yaml aqara.yaml aqara.mrs
+          ls -lh aqara.mrs
+
+      - name: Commit and Push MRS
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add aqara.mrs
+          # Коммитим только если файл изменился
+          git diff-index --quiet HEAD -- || (git commit -m "Auto-build aqara.mrs" && git push)
