@@ -1,0 +1,22 @@
+payload:
+  - DOMAIN-SUFFIX,aqara.com
+  - DOMAIN-SUFFIX,aqara.cn
+  - DOMAIN-SUFFIX,lumiunited.com
+  - DOMAIN-SUFFIX,ankasa.cn
+  - DOMAIN-SUFFIX,rpc-ger.aqara.com
+  - DOMAIN-SUFFIX,coap-ger.aqara.com
+  - DOMAIN-SUFFIX,open-ger.aqara.com
+  - DOMAIN-SUFFIX,rpc-ru.aqara.com
+  - DOMAIN-SUFFIX,coap-ru.aqara.com
+  - DOMAIN-SUFFIX,open-ru.aqara.com
+  - DOMAIN-SUFFIX,aiot-rpc-usa.aqara.com
+  - DOMAIN-SUFFIX,aiot-coap-usa.aqara.com
+  - DOMAIN-SUFFIX,open-usa.aqara.com
+  - DOMAIN-SUFFIX,rpc-kr.aqara.com
+  - DOMAIN-SUFFIX,coap-kr.aqara.com
+  - DOMAIN-SUFFIX,open-kr.aqara.com
+  - DOMAIN-SUFFIX,rpc-au.aqara.com
+  - DOMAIN-SUFFIX,coap-sg.aqara.com
+  - DOMAIN-SUFFIX,open-sg.aqara.com
+  - DOMAIN-SUFFIX,aiot-rpc.ankasa.cn
+  - DOMAIN-SUFFIX,aiot-coap.aqara.cn
