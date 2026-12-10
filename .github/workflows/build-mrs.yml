@@ -16,16 +16,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Mihomo
+      - name: Install Mihomo (dynamic version)
         run: |
-          # Скачиваем последнюю версию mihomo (Linux amd64)
-          curl -sL https://github.com/MetaCubeX/mihomo/releases/download/v1.18.8/mihomo-linux-amd64-v1.18.8.gz | gunzip -c > /usr/local/bin/mihomo
-          chmod +x /usr/local/bin/mihomo
-          mihomo -v
+          # Получаем ссылку на последнюю версию
+          LATEST_URL=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | grep "browser_download_url.*linux-amd64.*\.gz" | cut -d '"' -f 4)
+          echo "Downloading from: $LATEST_URL"
+          curl -L -o mihomo.gz "$LATEST_URL"
+          gunzip -c mihomo.gz > mihomo
+          chmod +x mihomo
+          ./mihomo -v
 
       - name: Convert YAML to MRS
         run: |
-          mihomo convert-ruleset domain yaml aqara.yaml aqara.mrs
+          ./mihomo convert-ruleset domain yaml aqara.yaml aqara.mrs
           ls -lh aqara.mrs
 
       - name: Commit and Push
